@@ -41,8 +41,8 @@ from PIL import Image
 CREDS = Path(os.environ.get("FA_CREDS", Path.home() / ".claude" / "creds" / "battlenet.txt"))
 GAME_HOST = os.environ.get("FA_GAME_HOST", "northpc")
 WOW = "C:/Program Files (x86)/World of Warcraft/_forever_"
-ACCOUNT = os.environ.get("FA_ACCOUNT", "364039442#1")
-SAVED = f"{WOW}/WTF/Account/{ACCOUNT}/SavedVariables/ForeverAlts.lua"
+# The account folders: FA_ACCOUNT, else every one on the game PC (~/bin/wow-account --all): jim
+# has had a second Battle.net account since 2026-12-11.
 ADDONS = f"{WOW}/Interface/AddOns"
 DATA = Path(os.environ.get("FA_DATA", Path.home() / "data" / "forever-alts-renders"))
 OUT = DATA / "ForeverAlts_Renders"
@@ -166,12 +166,28 @@ def main():
     if not ssh_ok():
         log(f"{GAME_HOST} unreachable; nothing to do")
         return
-    saved = DATA / "ForeverAlts.lua"
-    p = subprocess.run(["scp", "-q", "-o", "BatchMode=yes", f"{GAME_HOST}:{SAVED}", str(saved)], capture_output=True, text=True)
-    if p.returncode:
-        log(f"no ForeverAlts saved variables on {GAME_HOST} yet: {quiet_ssh_errors(p.stderr)[-160:]}")
+    # Every account's characters: the pictures live in one data addon that every account loads,
+    # and a character missing from the saved data loses its picture below.
+    accounts = [os.environ["FA_ACCOUNT"]] if os.environ.get("FA_ACCOUNT") else subprocess.run(
+        [str(Path.home() / "bin" / "wow-account"), "--all", GAME_HOST], capture_output=True, text=True).stdout.split("\n")
+    accounts = [a.strip() for a in accounts if a.strip()]
+    if not accounts:
+        log(f"no WoW account folder found on {GAME_HOST}; nothing to do")
         return
-    names = names_from(saved)
+    names, found = set(), 0
+    for account in accounts:
+        remote = f"{WOW}/WTF/Account/{account}/SavedVariables/ForeverAlts.lua"
+        saved = DATA / f"ForeverAlts-{slug(account)}.lua"
+        p = subprocess.run(["scp", "-q", "-o", "BatchMode=yes", f"{GAME_HOST}:{remote}", str(saved)], capture_output=True, text=True)
+        if p.returncode:
+            log(f"{account}: no ForeverAlts saved variables: {quiet_ssh_errors(p.stderr)[-160:]}")
+            continue
+        found += 1
+        names.update(names_from(saved))
+    if not found:
+        log(f"no ForeverAlts saved variables on {GAME_HOST} yet")
+        return
+    names = sorted(names)
 
     changed = False
     for name in names:
