@@ -1,14 +1,23 @@
-<img src="https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/art/logo_400.png" alt="Forever Alts logo" width="128" align="right">
+<img src="https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/art/logo_400.png" alt="All My Alts logo" width="128" align="right">
 
-# Forever Alts
+# All My Alts
 
-**Every character at a glance, for WoW Forever.** Forever Alts records each character you log in on: gold,
+**Every character at a glance, for WoW Forever.** All My Alts records each character you log in on: gold,
 level, played time, rested XP, bags, bank, gear, mail, professions, reputations, raid lockouts and talents. It shows them all in one window and puts
 item counts on every tooltip. It does the job of Altoholic, with a cleaner look and nothing to configure.
 
 > [!NOTE]
-> Forever Alts is written for **WoW Forever** (Interface 16001) only. It uses Forever's Retail-12 API
+> All My Alts is written for **WoW Forever** (Interface 16001) only. It uses Forever's Retail-12 API
 > (bank tabs, `C_TradeSkillUI`, tooltip data processors) and will not load on Classic Era, TBC Anniversary or Retail.
+
+> [!IMPORTANT]
+> **Until 1.1.0 this addon was called Forever Alts** and installed as `AddOns\ForeverAlts\`. Another addon,
+> [nasroht's ForeverAlts](https://github.com/nasroht/ForeverAlts), was published first with the same folder and the same
+> saved-data name, so installing both broke one of them. All My Alts now installs as `AddOns\AllMyAlts\` and saves to
+> `AllMyAltsDB`. **To keep your characters**, leave the old `ForeverAlts` folder installed for one login after updating:
+> All My Alts copies its data once and tells you in chat, then delete the old folder. (Skip this if your `ForeverAlts`
+> folder is nasroht's addon: All My Alts recognises its data and leaves it alone.) Without the copy, each character
+> fills in again the next time you log in on it.
 
 ## Screenshots
 
@@ -40,7 +49,7 @@ Character names are blurred in these pictures.
   rebuild another character's looks, so an alt shows their race and class crest. Stats are recorded at login and
   whenever they change. `/alts armory`, or right-click a character → *Show gear (Armory)*.
   Alts can also show **Blizzard's Armory picture** of them, if something puts it on disk: an addon can't download.
-  `tools/renders.py` does that for the author (Battle.net API → 512px TGA → a `ForeverAlts_Renders` data addon copied
+  `tools/renders.py` does that for the author (Battle.net API → 512px TGA → a `AllMyAlts_Renders` data addon copied
   to the game PC). Without it, alts show their crest. New pictures need a game restart.
 - **Professions**: every character's professions with skill bars and how many recipes they know. Click one to list
   that character's recipes (search narrows the list). Type in the search box to find which of your characters can make something.
@@ -83,7 +92,7 @@ Character names are blurred in these pictures.
 From CurseForge or Wago once published. Until then, by hand:
 
 1. Download the latest zip from [GitHub Releases](https://github.com/paradosi/ForeverAlts/releases).
-2. Extract it into `World of Warcraft\_forever_\Interface\AddOns\`, so the folder is `AddOns\ForeverAlts\`.
+2. Extract it into `World of Warcraft\_forever_\Interface\AddOns\`, so the folder is `AddOns\AllMyAlts\`.
 3. **Restart the game.** WoW only picks up a newly installed addon on a full restart; `/reload` isn't enough.
 
 ## Usage
@@ -94,7 +103,7 @@ corner to resize it**: taller shows more rows, wider gives the Location column m
 
 ### Filling it in
 
-Forever Alts can only see the character you're playing, so each character has to be visited once:
+All My Alts can only see the character you're playing, so each character has to be visited once:
 
 | What | Recorded when |
 |---|---|
@@ -135,7 +144,7 @@ stays on when you switch to the Reputation tab, which then shows only their stan
 
 | Command | Does |
 |---|---|
-| `/alts` | Open or close the window (also `/foreveralts`) |
+| `/alts` | Open or close the window (also `/allmyalts`) |
 | `/alts items <text>` | Open the Items tab searching for `<text>` |
 | `/alts profs <text>` | Open the Professions tab searching recipes for `<text>` |
 | `/alts reps <text>` | Open the Reputation tab searching factions for `<text>` |
@@ -154,7 +163,7 @@ To forget a character (deleted, or transferred away), right-click their row and 
 
 ## Configuration
 
-Esc → Options → AddOns → **Forever Alts**, or `/alts options`. All settings are account-wide.
+Esc → Options → AddOns → **All My Alts**, or `/alts options`. All settings are account-wide.
 
 | Setting | Default | Effect |
 |---|---|---|
@@ -170,29 +179,29 @@ Esc → Options → AddOns → **Forever Alts**, or `/alts options`. All setting
 | Show the plan in the talent window | On | The next planned talent gets a running gold border in the game's talent window |
 | Show the minimap button | On | Left-click opens the window, right-click the settings, drag moves it. Also `/alts minimap` |
 
-Everything is saved in `WTF\Account\<account>\SavedVariables\ForeverAlts.lua` (`ForeverAltsDB`).
+Everything is saved in `WTF\Account\<account>\SavedVariables\AllMyAlts.lua` (`AllMyAltsDB`).
 
 ## Development
 
 ```sh
 cd ~/projects/wowaddons
-./check ForeverAlts             # syntax, luacheck, TOC lint, Forever API scan
-./check ForeverAlts --package   # + build the release zip and inspect it
-cd ForeverAlts && lua5.1 tests/smoke.lua   # headless run against a stubbed WoW API
+./check AllMyAlts             # syntax, luacheck, TOC lint, Forever API scan
+./check AllMyAlts --package   # + build the release zip and inspect it
+cd AllMyAlts && lua5.1 tests/smoke.lua   # headless run against a stubbed WoW API
 ```
 
 The smoke test loads every file in TOC order, logs a character in, opens the bank and a profession window,
 checks the tooltip lines and the rested and played arithmetic, and renders all four views. It catches nil
 calls and typos the static gate can't. It is not a substitute for the game.
 
-Releasing follows the shared pipeline: `wowdev bump ForeverAlts X.Y.Z -w`, update `CHANGELOG.md`,
-`./check ForeverAlts --package`, commit, tag `vX.Y.Z`, push the tag.
+Releasing follows the shared pipeline: `wowdev bump AllMyAlts X.Y.Z -w`, update `CHANGELOG.md`,
+`./check AllMyAlts --package`, commit, tag `vX.Y.Z`, push the tag.
 
 ## Project structure
 
 | File | Holds |
 |---|---|
-| `ForeverAlts.toc` | Interface 16001, load order, saved variable, compartment hook |
+| `AllMyAlts.toc` | Interface 16001, load order, saved variable, compartment hook |
 | `Core.lua` | Saved data and defaults, the character key, the event bus, formatting, played and rested arithmetic, `/alts` |
 | `Scan.lua` | Records the current character: summary, bags, gear, bank tabs, professions, recipes, played time |
 | `Mail.lua` | The inbox, mail sent to your own characters, expiry and the login warning |
@@ -219,13 +228,13 @@ returns the first name and surname as two separate values. Keying on the first n
 alts who share one, so the key joins them.
 
 **Counts are stored by item ID**: `bags`, `bank` and `equipped` are each an `itemID → count` table. Tooltips and
-search add them up on demand. Item names, qualities and icons are cached account-wide (`ForeverAltsDB.items`), taken
+search add them up on demand. Item names, qualities and icons are cached account-wide (`AllMyAltsDB.items`), taken
 from the item links seen while scanning. Search can then find items that the game's own item cache hasn't loaded this session.
 
 **The bank** on Forever is Retail's tab bank. The character bank is bag IDs 6–14 and the account bank is 15–23,
 listed by `C_Bank.FetchPurchasedBankTabData`. They're readable only while the bank is open, so they're scanned
 on `BANKFRAME_OPENED`, on every bag change while it's open, and once more on close. The account bank is stored
-once (`ForeverAltsDB.warband`), not per character, because every character shares it.
+once (`AllMyAltsDB.warband`), not per character, because every character shares it.
 
 **Mail** is read when a mailbox opens, but only after the server's first `MAIL_INBOX_UPDATE`: before that the inbox
 reads empty, and recording it then would wipe the character's mail. Each character keeps `mail = { items, money,
@@ -251,7 +260,7 @@ account, so its column stays after the weekly reset.
 
 **Talents.** Forever's talent window is Retail's trait system (`C_Traits`, `C_ClassTalents`) showing the three
 Vanilla trees: one trait tree per class whose nodes are split into three groups. For each spec group
-(`C_SpecializationInfo.GetCombatConfigIDForSpecGroup`), Forever Alts saves the groups' names, icons and points
+(`C_SpecializationInfo.GetCombatConfigIDForSpecGroup`), All My Alts saves the groups' names, icons and points
 spent (`GetGroupCurrencyInfo`), and every visible node's position, spell, rank and outgoing edges. The view turns the
 game's positions into a grid and scales it to the window. Forever's talent data has slips in it (a few positions off
 by 10), so the grid step is the most common gap between neighbouring
@@ -276,7 +285,7 @@ and NPC crafting orders are ignored. Each learned recipe's output item comes fro
 is what the *Made by* line looks up. An empty recipe list never overwrites a recorded one, because the list can
 arrive in pieces.
 
-**Played time.** `RequestTimePlayed()` always prints in chat, so Forever Alts asks only once per character.
+**Played time.** `RequestTimePlayed()` always prints in chat, so All My Alts asks only once per character.
 After that it carries the total forward with the session clock and saves it at logout. When you type
 `/played` yourself, it takes the server's figure.
 
@@ -321,7 +330,7 @@ Hovering their row on the Characters tab shows when the bank was last recorded.
 character. Herbalism, Skinning and Fishing have no recipes, so they say *gathering* instead. Mining's window holds the
 Smelting recipes, so open it too. Skill levels are recorded at login, but recipes aren't.
 
-**`/played` printed in chat when I logged in.** That happens once per character, the first time Forever Alts sees
+**`/played` printed in chat when I logged in.** That happens once per character, the first time All My Alts sees
 it, to learn the total.
 
 **Items an alt took out of the mail still show as mail.** The mailbox is recorded when it's open. Open a mailbox on

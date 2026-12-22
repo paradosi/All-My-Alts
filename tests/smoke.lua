@@ -4,7 +4,7 @@
 -- logs a character in, opens the bank and a profession, then builds and drives all
 -- three views. Catches nil calls and typos that the static gate can't.
 --
---   cd ForeverAlts && lua5.1 tests/smoke.lua
+--   cd AllMyAlts && lua5.1 tests/smoke.lua
 
 local failures = 0
 local function check(cond, msg)
@@ -349,25 +349,25 @@ end
 -- the vendored libraries (Libs/) expect these WoW string/table globals
 strmatch = string.match
 if not rawget(_G, "wipe") then wipe = function(t) for k in pairs(t) do t[k] = nil end return t end end
-for line in io.lines("ForeverAlts.toc") do
+for line in io.lines("AllMyAlts.toc") do
     if line:match("%.lua$") then
         local chunk = assert(loadfile((line:gsub("\\", "/"))))
-        chunk("ForeverAlts", ns)
+        chunk("AllMyAlts", ns)
     end
 end
 
 -- An alt from an earlier session: logged out 16 hours ago in an inn
-ForeverAltsDB = { chars = { ["Dreamscythe|Borin Stonefist"] = {
+AllMyAltsDB = { chars = { ["Dreamscythe|Borin Stonefist"] = {
     name = "Borin Stonefist", realm = "Dreamscythe", class = "WARRIOR", level = 22, xp = 0, xpMax = 8000,
     rested = 0, resting = true, lastSeen = now - 16 * 3600, money = 5000, played = 7200,
     bags = { [2589] = 7 }, recipes = { Tailoring = { [2387] = 2996 } }, maxLevel = 60,
 } } }
 
-Fire("ADDON_LOADED", "ForeverAlts")
+Fire("ADDON_LOADED", "AllMyAlts")
 Fire("PLAYER_LOGIN")
 RunTimers()
 
-local db = ForeverAltsDB
+local db = AllMyAltsDB
 local me = db.chars["Dreamscythe|Aelin Galathynius"]
 check(me ~= nil, "character filed under its full First Last name")
 check(me.level == 37 and me.money == 1234567 and me.ilvl == 34, "summary recorded")
@@ -495,14 +495,14 @@ check(TipText(2589):find("Borin", 1, true) ~= nil, "same ruleset: an alt not yet
 db.settings.sameRuleset = false
 
 -- UI: every view, with and without a search
-SlashCmdList.FOREVERALTS("")
-check(ForeverAltsFrame and ForeverAltsFrame:IsShown(), "window opens")
-SlashCmdList.FOREVERALTS("items linen")
-SlashCmdList.FOREVERALTS("items")
-SlashCmdList.FOREVERALTS("profs bolt")
-SlashCmdList.FOREVERALTS("profs")
-SlashCmdList.FOREVERALTS("reps")
-SlashCmdList.FOREVERALTS("reps storm")
+SlashCmdList.ALLMYALTS("")
+check(AllMyAltsFrame and AllMyAltsFrame:IsShown(), "window opens")
+SlashCmdList.ALLMYALTS("items linen")
+SlashCmdList.ALLMYALTS("items")
+SlashCmdList.ALLMYALTS("profs bolt")
+SlashCmdList.ALLMYALTS("profs")
+SlashCmdList.ALLMYALTS("reps")
+SlashCmdList.ALLMYALTS("reps storm")
 -- Give each list a height so its rows are built, then render every view with data
 local function SizeLists() for _, f in ipairs(SIZED) do f.scripts.OnSizeChanged(f, 800, 300) end end
 SizeLists()
@@ -514,16 +514,16 @@ for _, f in ipairs(SIZED) do f.scripts.OnSizeChanged(f, 1400, 80) end
 for _, f in ipairs(SIZED) do f.scripts.OnSizeChanged(f, 1400, 600) end
 check(true, "lists survive shrinking and growing")
 ns.ShowUI("chars")
-SlashCmdList.FOREVERALTS("items linen")
-SlashCmdList.FOREVERALTS("profs bolt")
-SlashCmdList.FOREVERALTS("profs")
-SlashCmdList.FOREVERALTS("reps")
-SlashCmdList.FOREVERALTS("reps night")
+SlashCmdList.ALLMYALTS("items linen")
+SlashCmdList.ALLMYALTS("profs bolt")
+SlashCmdList.ALLMYALTS("profs")
+SlashCmdList.ALLMYALTS("reps")
+SlashCmdList.ALLMYALTS("reps night")
 ns.ShowUI("reps", "", "Dreamscythe|Borin Stonefist")
-check(ForeverAltsFrame and true, "reputation filtered to a character with none recorded")
+check(AllMyAltsFrame and true, "reputation filtered to a character with none recorded")
 ns.ShowUI("reps", "", false)
 -- Clicking a profession row lists that character's recipes; the chip goes back
-SlashCmdList.FOREVERALTS("profs")
+SlashCmdList.ALLMYALTS("profs")
 SizeLists()
 local profRow
 for _, f in ipairs(SIZED) do
@@ -534,28 +534,28 @@ for _, f in ipairs(SIZED) do
 end
 check(profRow ~= nil, "professions: a Tailoring row to click")
 if profRow then profRow.scripts.OnClick(profRow, "LeftButton") end
-check(ForeverAltsFrame.footer.text:find("1 Tailoring recipe on Aelin Galathynius", 1, true) ~= nil, "professions: click lists the recipes")
-SlashCmdList.FOREVERALTS("talents")
-check(ForeverAltsFrame.footer.text:find("Aelin Galathynius   ·   Fire 0/7/0", 1, true) ~= nil, "talents: tab draws the active spec")
+check(AllMyAltsFrame.footer.text:find("1 Tailoring recipe on Aelin Galathynius", 1, true) ~= nil, "professions: click lists the recipes")
+SlashCmdList.ALLMYALTS("talents")
+check(AllMyAltsFrame.footer.text:find("Aelin Galathynius   ·   Fire 0/7/0", 1, true) ~= nil, "talents: tab draws the active spec")
 local drawn = 0
 for _, f in ipairs(allFrames) do if rawget(f, "node") then drawn = drawn + 1 end end
 check(drawn == 3, "talents: every talent placed, the off-canvas one left out (" .. drawn .. ")")
 ns.ShowTalents("Dreamscythe|Borin Stonefist")
-check(ForeverAltsFrame.footer.text:find("Aelin", 1, true) ~= nil, "talents: a character without talents falls back")
-SlashCmdList.FOREVERALTS("legacy")
-check(ForeverAltsFrame.footer.text:find("Legacy Professions 1, Adventure 3, Progression 0", 1, true) ~= nil
-    and ForeverAltsFrame.footer.text:find("4 Legacy points to spend", 1, true) ~= nil, "legacy: tab draws the Legacy trees")
-SlashCmdList.FOREVERALTS("talents")
-check(ForeverAltsFrame.footer.text:find("Fire 0/7/0", 1, true) ~= nil, "legacy: CLASS goes back to the class trees")
+check(AllMyAltsFrame.footer.text:find("Aelin", 1, true) ~= nil, "talents: a character without talents falls back")
+SlashCmdList.ALLMYALTS("legacy")
+check(AllMyAltsFrame.footer.text:find("Legacy Professions 1, Adventure 3, Progression 0", 1, true) ~= nil
+    and AllMyAltsFrame.footer.text:find("4 Legacy points to spend", 1, true) ~= nil, "legacy: tab draws the Legacy trees")
+SlashCmdList.ALLMYALTS("talents")
+check(AllMyAltsFrame.footer.text:find("Fire 0/7/0", 1, true) ~= nil, "legacy: CLASS goes back to the class trees")
 
 -- The planner: click talents on Aelin's trees (Improved Fireball 5/5 -> Ignite 2/3 in Fire,
 -- an Arcane talent at 0/5)
 -- The character dropdown lists everyone with talents and switches the trees
 do
     -- A second character with talents, so there is someone to switch to
-    local borin = ForeverAltsDB.chars["Dreamscythe|Borin Stonefist"]
+    local borin = AllMyAltsDB.chars["Dreamscythe|Borin Stonefist"]
     borin.talents = ns.me.talents
-    SlashCmdList.FOREVERALTS("talents")
+    SlashCmdList.ALLMYALTS("talents")
     local talentsView
     for _, f in ipairs(allFrames) do if rawget(f, "charDrop") then talentsView = f end end
     local drop = talentsView.charDrop
@@ -580,8 +580,8 @@ do
         if rawget(f, "text") and f.text.text == "CHARACTERS" then chars = f end
         if rawget(f, "text") and f.text.text == "ITEMS" then items = f end
     end
-    SlashCmdList.FOREVERALTS("")
-    if not ForeverAltsFrame.shown then SlashCmdList.FOREVERALTS("") end
+    SlashCmdList.ALLMYALTS("")
+    if not AllMyAltsFrame.shown then SlashCmdList.ALLMYALTS("") end
     items.IsMouseOver = function() return false end
     items.scripts.OnClick(items)
     check(items.hoverGlow and items.hoverGlow.on, "tabs: the open tab glows")
@@ -619,7 +619,7 @@ do
 end
 
 C_Spell.GetSpellName = C_Spell.GetSpellName or function(id) return "Spell " .. id end
-SlashCmdList.FOREVERALTS("plan")
+SlashCmdList.ALLMYALTS("plan")
 local function Talent(spell)
     for _, f in ipairs(allFrames) do
         local n = rawget(f, "node")
@@ -632,7 +632,7 @@ local function Click(spell, button, shift)
     b.scripts.OnClick(b, button or "LeftButton")
     IsShiftKeyDown = function() return false end
 end
-local foot = function() return ForeverAltsFrame.footer.text end
+local foot = function() return AllMyAltsFrame.footer.text end
 check(foot():find("Mage plan   ·   0/7/0", 1, true) and foot():find("7 learned + 0 planned = 7 of 51", 1, true), "plan: starts from the current build")
 Click(3020)
 check(foot():find("0/8/0", 1, true) and foot():find("1 planned", 1, true), "plan: a click adds a point")
@@ -643,15 +643,15 @@ check(foot():find("Already learned", 1, true) ~= nil and foot():find("0/7/0", 1,
 Click(3030, nil, true)
 check(foot():find("5/7/0", 1, true) ~= nil, "plan: shift-click fills every rank")
 -- From scratch, the rules: a tier needs 5 points above it, an arrow needs its source full
-ForeverAltsDB.plans.MAGE = { scratch = true, ranks = {}, order = {} }
-SlashCmdList.FOREVERALTS("plan")
+AllMyAltsDB.plans.MAGE = { scratch = true, ranks = {}, order = {} }
+SlashCmdList.ALLMYALTS("plan")
 Click(3020)
 check(foot():find("Needs 5 points in Fire", 1, true) ~= nil, "plan: tier gate")
 Click(3010, nil, true); Click(3020)
 check(foot():find("0/6/0", 1, true) ~= nil, "plan: the tier opens after 5 points")
 Click(3010, "RightButton")
 check(foot():find("Other planned talents need this one", 1, true) ~= nil, "plan: can't pull a point others depend on")
-local book = ForeverAltsDB.plans.MAGE
+local book = AllMyAltsDB.plans.MAGE
 check(book.list and book.active == "Plan 1", "plans: an old single plan becomes \"Plan 1\"")
 local p1 = book.list["Plan 1"]
 check(#p1.order == 6 and p1.order[6] == 3020, "plan: points kept in the order they were added")
@@ -666,7 +666,7 @@ check(ns.AddPlan(book, ns.NewPlanName(book, "Pasted"), got.plan) == nil and book
 check(ns.RenamePlan(book, "Pasted 1", "Plan 1") ~= nil, "plans: rename refuses a name in use")
 ns.RenamePlan(book, "Pasted 1", "Fire raid")
 check(book.list["Fire raid"] and book.active == "Fire raid", "plans: renamed")
-SlashCmdList.FOREVERALTS("plan")
+SlashCmdList.ALLMYALTS("plan")
 check(foot():find("0/6/0", 1, true) ~= nil, "plans: the tab draws the chosen plan")
 ns.DeletePlan(book, "Fire raid")
 check(book.active == "Plan 1" and not book.list["Fire raid"], "plans: deleted, back to the other")
@@ -692,7 +692,7 @@ ns.RemindPlan(); ns.RemindPlan()
 ns.Say = RealSay
 spec.unspent = unspent
 check(#told == 1 and told[1]:find("next talent in \"Plan 1\"", 1, true) and told[1]:find("rank 3", 1, true), "order: reminder said once")
-SlashCmdList.FOREVERALTS("plan")
+SlashCmdList.ALLMYALTS("plan")
 check(foot():find("next: ", 1, true) ~= nil, "order: footer names the next talent")
 
 -- Every text button glows on hover; LEVEL ORDER keeps its list and gets the glow too;
@@ -748,16 +748,16 @@ do
     ns.settings.planGlow = true
     PlayerSpellsFrame = nil
 end
-SlashCmdList.FOREVERALTS("locks")
-check(ForeverAltsFrame.footer.text:find("1 of 2 characters saved", 1, true) ~= nil, "lockouts: tab renders the grid")
+SlashCmdList.ALLMYALTS("locks")
+check(AllMyAltsFrame.footer.text:find("1 of 2 characters saved", 1, true) ~= nil, "lockouts: tab renders the grid")
 now = now + 5 * 86400
 ns.ShowUI("locks")
-check(ForeverAltsFrame.footer.text:find("0 of 2 characters saved", 1, true) ~= nil, "lockouts: a lockout past its reset is over")
+check(AllMyAltsFrame.footer.text:find("0 of 2 characters saved", 1, true) ~= nil, "lockouts: a lockout past its reset is over")
 now = now - 5 * 86400
 -- The right-click menu: our own, at the pointer; its rows glow and act
 do
     GetCursorPosition = GetCursorPosition or function() return 500, 400 end
-    local row = { item = ForeverAltsDB.chars["Dreamscythe|Borin Stonefist"] }
+    local row = { item = AllMyAltsDB.chars["Dreamscythe|Borin Stonefist"] }
     ns.CharacterMenu(row)
     local menuFrame
     for _, f in ipairs(allFrames) do if rawget(f, "closeArmed") ~= nil then menuFrame = f end end
@@ -771,7 +771,7 @@ do
     browse.scripts.OnEnter(browse)
     check(browse.hoverGlow and browse.hoverGlow.on, "menu: a row glows on hover")
     browse.scripts.OnClick(browse)
-    check(not menuFrame.shown and ForeverAltsFrame.footer.text:find("Borin Stonefist", 1, true) ~= nil,
+    check(not menuFrame.shown and AllMyAltsFrame.footer.text:find("Borin Stonefist", 1, true) ~= nil,
         "menu: a click acts (Borin's items) and closes it")
     ns.ShowUI("items", "", false)
     ns.ShowUI("chars")
@@ -779,7 +779,7 @@ end
 
 -- Scale: the slider and /alts scale resize the window around its centre; reset goes back
 do
-    local f = ForeverAltsFrame
+    local f = AllMyAltsFrame
     local sc, cx, cy = f:GetScale() or 1, 800, 450
     f.SetScale = function(_, v) sc = v end
     f.GetScale = function() return sc end
@@ -789,7 +789,7 @@ do
     f.GetPoint = function() return placed[1], placed[2], placed[3], placed[4], placed[5] end
     local oc = ns.optionControls
     check(oc and oc.scale, "options: the themed panel is built")
-    ForeverAltsOptions:Show()
+    AllMyAltsOptions:Show()
     check(ns.settings.scale == 100, "scale: the option is there, at 100%")
     local mw = oc.checks.mailWarn
     check(mw and mw.checked == true, "options: the mail tick shows the setting")
@@ -797,11 +797,11 @@ do
     check(ns.settings.mailWarn == false, "options: unticking it saves it")
     mw.scripts.OnClick(mw)
     check(oc.checks.allRealms ~= nil, "options: the realm tick shows where there is a realm")
-    local mb = ForeverAltsMinimapButton
+    local mb = AllMyAltsMinimapButton
     check(mb and mb.shown, "minimap: the button is there")
-    SlashCmdList.FOREVERALTS("minimap")
+    SlashCmdList.ALLMYALTS("minimap")
     check(not mb.shown and ns.settings.minimap == false, "minimap: /alts minimap hides it")
-    ForeverAltsOptions:Show()  -- the panel re-reads the settings when shown
+    AllMyAltsOptions:Show()  -- the panel re-reads the settings when shown
     check(oc.checks.minimap.checked == false, "minimap: the tick follows /alts minimap")
     oc.checks.minimap.scripts.OnClick(oc.checks.minimap)
     check(mb.shown and ns.settings.minimap == true, "minimap: the settings tick shows it again")
@@ -809,11 +809,11 @@ do
     check(type(ns.settings.minimapAngle) == "number", "minimap: dragging saves its place")
     oc.scale.onChange(125)
     check(sc == 1.25 and placed[1] == "CENTER" and math.abs(placed[4] - 640) < 0.01, "scale: the slider scales the window, centre kept")
-    SlashCmdList.FOREVERALTS("scale 300")
+    SlashCmdList.ALLMYALTS("scale 300")
     check(ns.settings.scale == 150 and sc == 1.5, "scale: /alts scale is held to 150%")
-    SlashCmdList.FOREVERALTS("scale 92")
+    SlashCmdList.ALLMYALTS("scale 92")
     check(ns.settings.scale == 90, "scale: steps of 5")
-    SlashCmdList.FOREVERALTS("reset")
+    SlashCmdList.ALLMYALTS("reset")
     check(ns.settings.scale == 100 and sc == 1, "scale: /alts reset goes back to 100%")
 end
 
@@ -827,7 +827,7 @@ do
     for _, r in ipairs(view.one.rows) do if r.shown and r.num.text == "4,000 / 12,000" then honored = r end end
     check(view.one.shown and not view.list.shown and honored and honored.standing.text == "Honored",
         "reputation: one character shows standing and exact numbers")
-    check(ForeverAltsFrame.footer.text:find("Exalted", 1, true) ~= nil, "reputation: the footer counts standings")
+    check(AllMyAltsFrame.footer.text:find("Exalted", 1, true) ~= nil, "reputation: the footer counts standings")
     ns.ShowUI("reps", "", false)
     check(view.list.shown and not view.one.shown and view.drop.label.text:find("ALL", 1, true) ~= nil,
         "reputation: all characters goes back to the comparison")
@@ -882,11 +882,11 @@ do
     check(not view.model.shown and view.classCrest.shown and view.stats.hint.shown and view.stats.hint.text:find("log in on Borin", 1, true)
         and not view.stats.lines[1].label.shown,
         "armory: an alt gets the crest, and a hint where stats are missing")
-    ForeverAltsRenders = { ["borin stonefist"] = { file = "borin-stonefist", updated = now - 7200 } }
+    AllMyAltsRenders = { ["borin stonefist"] = { file = "borin-stonefist", updated = now - 7200 } }
     ns.ShowArmory("Dreamscythe|Borin Stonefist")
     check(view.render.shown and not view.classCrest.shown and not view.crest.shown
         and view.modelHint.text:find("Armory picture, 2h ago", 1, true), "armory: an alt's Armory picture replaces the crest")
-    ForeverAltsRenders = nil
+    AllMyAltsRenders = nil
 end
 ns.ShowUI("chars")
 RunTimers()
@@ -912,6 +912,42 @@ check(#said == 1 and said[1]:find("Aelin Galathynius") and said[1]:find("expirin
 
 ns:Forget("Dreamscythe|Borin Stonefist")
 check(db.chars["Dreamscythe|Borin Stonefist"] == nil, "forget removes a character")
+
+-- 1.1.0 renamed the addon: data saved as ForeverAltsDB is copied once, never nasroht's ForeverAlts
+;(function()
+    local said = {}
+    local Say = ns.Say
+    ns.Say = function(msg) said[#said + 1] = msg end
+    local function login() wipe(said); Fire("PLAYER_LOGIN"); RunTimers() end
+    local function imported() for _, m in ipairs(said) do if m:find("copied", 1, true) then return m end end end
+
+    ForeverAltsDB = { characters = { x = {} }, chars = { ["|Other Addon"] = { name = "Other Addon" } },
+                      warband = {}, settings = { scale = 140 } }
+    login()
+    check(not imported() and db.chars["|Other Addon"] == nil and db.settings.scale ~= 140,
+        "rename: another addon's ForeverAltsDB (with `characters`) is left alone")
+
+    local aelinMoney = db.chars["Dreamscythe|Aelin Galathynius"].money
+    ForeverAltsDB = {
+        chars = { ["Dreamscythe|Borin Stonefist"] = { name = "Borin Stonefist", realm = "Dreamscythe", level = 22 },
+                  ["Dreamscythe|Aelin Galathynius"] = { name = "Aelin Galathynius", money = 1 } },
+        warband = { items = { [2589] = 3 } }, plans = { WARRIOR = { active = 1, list = {} } },
+        settings = { scale = 120, bogus = true },
+    }
+    login()
+    check(imported() and imported():find("copied 1 character from", 1, true), "rename: says what it copied")
+    check(db.chars["Dreamscythe|Borin Stonefist"] and db.chars["Dreamscythe|Borin Stonefist"].level == 22,
+        "rename: a character only the old data has is copied")
+    check(db.chars["Dreamscythe|Aelin Galathynius"].money == aelinMoney, "rename: newer data here is not overwritten")
+    check(db.plans.WARRIOR ~= nil and db.settings.scale == 120 and db.settings.bogus == nil,
+        "rename: plans and known settings come along")
+    check(db.imported ~= nil, "rename: the copy is remembered")
+    ForeverAltsDB.chars["Dreamscythe|New Alt"] = { name = "New Alt" }
+    login()
+    check(not imported() and db.chars["Dreamscythe|New Alt"] == nil, "rename: copies only once")
+    ForeverAltsDB = nil
+    ns.Say = Say
+end)()
 
 print(failures == 0 and "all passed" or (failures .. " failed"))
 os.exit(failures == 0 and 0 or 1)

@@ -90,7 +90,7 @@ local COLUMNS = {
 }
 
 local forgetDialog = {
-    text = "Forget %s?\n\nForever Alts drops everything it recorded for this character. Log in on it to record it again.",
+    text = "Forget %s?\n\nAll My Alts drops everything it recorded for this character. Log in on it to record it again.",
     button1 = "Forget",
     button2 = "Cancel",
     OnAccept = function(_, key) ns:Forget(key) end,
@@ -200,8 +200,8 @@ local function CharacterMenu(row)
     if c.legacy then entries[#entries + 1] = { text = "Show Legacy trees", func = function() ns.ShowTalents(c.key, "legacy") end } end
     entries[#entries + 1] = { text = "Show reputation", func = function() ns.ShowUI("reps", "", c.key) end }
     entries[#entries + 1] = { text = "Forget this character", danger = true, func = function()
-        StaticPopupDialogs.FOREVERALTS_FORGET = forgetDialog
-        StaticPopup_Show("FOREVERALTS_FORGET", c.name, nil, c.key)
+        StaticPopupDialogs.ALLMYALTS_FORGET = forgetDialog
+        StaticPopup_Show("ALLMYALTS_FORGET", c.name, nil, c.key)
     end }
     ns.Menu(entries)
 end
@@ -2272,7 +2272,7 @@ local function BuildArmory(view)
     view.crest = mid:CreateTexture(nil, "ARTWORK")
     view.crest:SetSize(128, 128)
     view.crest:SetPoint("CENTER", model, "CENTER", 0, 10)
-    -- An alt with an Armory picture (the ForeverAlts_Renders data addon, filled by tools/renders.py)
+    -- An alt with an Armory picture (the AllMyAlts_Renders data addon, filled by tools/renders.py)
     view.render = mid:CreateTexture(nil, "ARTWORK")
     view.render:SetPoint("BOTTOM", model, "BOTTOM", 0, 18)
     view.render:Hide()
@@ -2401,13 +2401,13 @@ local function BuildArmory(view)
             self.modelHint:SetText("The model shows for the character you're logged in on")
         end
         -- An alt's Armory picture, when the data addon has one: it takes the crest's place
-        local render = not live and ForeverAltsRenders and c.name and ForeverAltsRenders[c.name:lower()]
+        local render = not live and AllMyAltsRenders and c.name and AllMyAltsRenders[c.name:lower()]
         self.render:SetShown(render and true or false)
         if render then
             local mw, mh = self.model:GetWidth(), self.model:GetHeight()
             local size = math.floor(math.min((mw and mw > 0) and mw or 280, ((mh and mh > 0) and mh or 280) - 18))
             self.render:SetSize(size, size)
-            self.render:SetTexture("Interface\\AddOns\\ForeverAlts_Renders\\renders\\" .. render.file .. ".tga")
+            self.render:SetTexture("Interface\\AddOns\\AllMyAlts_Renders\\renders\\" .. render.file .. ".tga")
             self.modelHint:SetText("Armory picture, " .. ns.Ago(render.updated))
         end
 
@@ -2528,7 +2528,7 @@ function ns.ApplyScale()
 end
 
 local function Build()
-    frame = CreateFrame("Frame", "ForeverAltsFrame", UIParent)
+    frame = CreateFrame("Frame", "AllMyAltsFrame", UIParent)
     local size = ns.db.size
     -- A size saved before a new column raised the minimum grows to fit it
     frame:SetSize(math.max(MIN_W, size and size[1] or W), math.max(MIN_H, size and size[2] or H))
@@ -2545,7 +2545,7 @@ local function Build()
     frame:RegisterForDrag("LeftButton")
     frame:SetScript("OnDragStart", frame.StartMoving)
     frame:SetScript("OnDragStop", function(self) self:StopMovingOrSizing(); SavePosition() end)
-    table.insert(UISpecialFrames, "ForeverAltsFrame")  -- Escape closes it
+    table.insert(UISpecialFrames, "AllMyAltsFrame")  -- Escape closes it
 
     local bg = frame:CreateTexture(nil, "BACKGROUND"); T.Fill(bg, C.bg); bg:SetAllPoints()
     local head = frame:CreateTexture(nil, "BACKGROUND", nil, 1); T.Fill(head, C.deep)
@@ -2562,7 +2562,7 @@ local function Build()
     dot:SetPoint("LEFT", frame, "TOPLEFT", PAD, -HEAD / 2)
     local title = T.Text(frame, T.display, 15, C.primary)
     title:SetPoint("LEFT", dot, "RIGHT", 9, 0)
-    title:SetText("Forever Alts")
+    title:SetText("All My Alts")
     local chip = T.Chip(frame)
     chip:SetPoint("LEFT", title, "RIGHT", 14, 0)
     chip:SetText("WOW FOREVER")

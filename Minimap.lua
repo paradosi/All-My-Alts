@@ -1,4 +1,4 @@
----- Minimap — Forever Alts' button on the minimap's edge (MinimapButton.lua)
+---- Minimap — All My Alts' button on the minimap's edge (MinimapButton.lua)
 --
 -- Left-click toggles the window, right-click opens the settings, drag moves it.
 -- settings.minimap shows or hides it (the Settings tick, /alts minimap);
@@ -14,9 +14,9 @@ end
 
 ns:On("PLAYER_LOGIN", function()
     button = ns.MinimapButton({
-        name = "ForeverAltsMinimapButton",
-        icon = "Interface\\AddOns\\ForeverAlts\\media\\textures\\logo_64",
-        title = "Forever Alts",
+        name = "AllMyAltsMinimapButton",
+        icon = "Interface\\AddOns\\AllMyAlts\\media\\textures\\logo_64",
+        title = "All My Alts",
         lines = { "Left-click: open or close the window", "Right-click: settings" },
         db = ns.settings,
         onClick = function(mouseButton)

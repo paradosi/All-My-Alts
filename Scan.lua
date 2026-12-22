@@ -148,7 +148,7 @@ local function ScanRecipes()
 end
 
 ---- Played time. RequestTimePlayed prints to chat, so it's asked for only once per
----- character (the first login with Forever Alts). After that the total is carried
+---- character (the first login with All My Alts). After that the total is carried
 ---- forward with the session clock, and any /played you type corrects it.
 
 ns:On("TIME_PLAYED_MSG", function(total, thisLevel)

@@ -1,8 +1,8 @@
----- Options — the settings panel (Esc > Options > AddOns > Forever Alts)
+---- Options — the settings panel (Esc > Options > AddOns > All My Alts)
 --
 -- The wowdb.dev look, the same as the window and the other Forever addons: the
 -- panel and its controls come from Widgets.lua (shared byte-identical with
--- ForeverQuestItemBar, its source). Every control writes ForeverAltsDB.settings
+-- ForeverQuestItemBar, its source). Every control writes AllMyAltsDB.settings
 -- and takes effect at once; the panel re-reads them each time it is shown, so
 -- /alts scale and the like show up there.
 
@@ -28,9 +28,9 @@ end
 local function Create()
     local s = ns.settings
     local panel, host, fit = W.Panel({
-        name = "ForeverAltsOptions",
-        title = "Forever Alts",
-        logo = "Interface\\AddOns\\ForeverAlts\\media\\textures\\logo_64",
+        name = "AllMyAltsOptions",
+        title = "All My Alts",
+        logo = "Interface\\AddOns\\AllMyAlts\\media\\textures\\logo_64",
         version = ns.VERSION,
         sub = "every character at a glance  ·  changes apply live",
     })
@@ -65,7 +65,7 @@ local function Create()
     end
     local scaleNote = W.Note(host, scale, -4,
         "text, icons and spacing grow together  ·  /alts reset: back to 100%")
-    local open = W.Button(host, "Open Forever Alts", COL_W)
+    local open = W.Button(host, "Open All My Alts", COL_W)
     open:SetPoint("TOPLEFT", scaleNote, "BOTTOMLEFT", 0, -12)
     open:SetScript("OnClick", function()
         if SettingsPanel and SettingsPanel:IsShown() then HideUIPanel(SettingsPanel) end

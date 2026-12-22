@@ -240,7 +240,7 @@ end
 -- Back from text: true, { class, plan } or false, why
 function ns.ImportPlan(text)
     local version, class, scratch, ranks, order = Trim(text):match("^(FA%d);(%u+);([01]);([^;]*);?([^;]*)$")
-    if version ~= "FA1" then return false, "That isn't a Forever Alts plan (they start with FA1;)." end
+    if version ~= "FA1" then return false, "That isn't an All My Alts plan (they start with FA1;)." end
     if not LOCALIZED_CLASS_NAMES_MALE or not LOCALIZED_CLASS_NAMES_MALE[class] then
         return false, "That plan is for an unknown class (" .. class .. ")."
     end

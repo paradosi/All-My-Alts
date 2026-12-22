@@ -1,8 +1,8 @@
-![Forever Alts](https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/art/logo_400.png)
+![All My Alts](https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/art/logo_400.png)
 
 **Every character at a glance, made for WoW Forever.**
 
-Forever Alts records each character you log in on (gold, level, played time, rested XP, bags, bank, gear, mail, professions, reputations, raid lockouts and talents) and shows them all in one window, with item counts on every tooltip. It does the job of Altoholic, with a cleaner look and nothing to set up.
+All My Alts records each character you log in on (gold, level, played time, rested XP, bags, bank, gear, mail, professions, reputations, raid lockouts and talents) and shows them all in one window, with item counts on every tooltip. It does the job of Altoholic, with a cleaner look and nothing to set up.
 
 **WoW Forever only** (interface 16001). No libraries.
 
@@ -21,7 +21,7 @@ Forever Alts records each character you log in on (gold, level, played time, res
 - **Armory:** a character's gear around their model, with item levels and the character sheet's stats.
 - **Mail:** items and gold in each mailbox count everywhere, and a warning at login before mail expires.
 - **Minimap button** (left-click: window, right-click: settings, drag to move), which you can turn off.
-- **Settings** in the same navy-and-gold look: Esc > Options > AddOns > Forever Alts, or `/alts options`. Window scale 80–150%.
+- **Settings** in the same navy-and-gold look: Esc > Options > AddOns > All My Alts, or `/alts options`. Window scale 80–150%.
 
 ![Items](https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/screenshots/items.jpg)
 

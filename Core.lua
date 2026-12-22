@@ -96,7 +96,7 @@ end
 ---- Formatting
 
 function ns.Say(msg)
-    print("|cffe3b664Forever Alts|r: " .. msg)
+    print("|cffe3b664All My Alts|r: " .. msg)
 end
 
 local function Commas(n)
@@ -179,8 +179,8 @@ end
 
 ns:On("ADDON_LOADED", function(name)
     if name ~= addonName then return end
-    ForeverAltsDB = ForeverAltsDB or {}
-    db = ForeverAltsDB
+    AllMyAltsDB = AllMyAltsDB or {}
+    db = AllMyAltsDB
     db.version = 1
     db.settings = db.settings or {}
     for k, v in pairs(ns.defaults) do
@@ -205,15 +205,51 @@ ns:On("ADDON_LOADED", function(name)
     if ns.OnLoad then ns.OnLoad() end
 end)
 
+-- Until 1.1.0 this addon was "Forever Alts", folder ForeverAlts, saved as ForeverAltsDB. The game
+-- ties saved data to the folder name, so the old data loads only while the old folder is still
+-- installed. Another addon (nasroht's ForeverAlts) uses the same folder and variable, so the old
+-- table is taken only if it has our shape: `chars` and `warband`, and not their `characters`.
+-- PLAYER_LOGIN, not ADDON_LOADED: ForeverAlts loads after AllMyAlts. Copies once, and only what
+-- isn't recorded here yet, so nothing newer is overwritten.
+local function ImportForeverAlts()
+    local old = rawget(_G, "ForeverAltsDB")
+    if db.imported or type(old) ~= "table" or old == db then return end
+    if type(old.chars) ~= "table" or type(old.warband) ~= "table" or old.characters ~= nil then return end
+    local count = 0
+    for key, c in pairs(old.chars) do
+        if type(c) == "table" and db.chars[key] == nil then
+            db.chars[key] = c
+            count = count + 1
+        end
+    end
+    for _, field in ipairs({ "items", "recipes", "factions", "groups", "plans", "instances" }) do
+        if type(old[field]) == "table" then
+            for k, v in pairs(old[field]) do
+                if db[field][k] == nil then db[field][k] = v end
+            end
+        end
+    end
+    if next(db.warband) == nil then db.warband = old.warband end
+    if type(old.settings) == "table" then
+        for k, v in pairs(old.settings) do
+            if ns.defaults[k] ~= nil then db.settings[k] = v end
+        end
+    end
+    db.imported = time()
+    ns.Say(("copied %d character%s from Forever Alts. You can delete the old ForeverAlts folder from your AddOns now.")
+        :format(count, count == 1 and "" or "s"))
+end
+ns:On("PLAYER_LOGIN", ImportForeverAlts)
+
 ---- Slash command and the addon compartment
 
-function ForeverAlts_OnCompartmentClick()
+function AllMyAlts_OnCompartmentClick()
     ns.ToggleUI()
 end
 
-SLASH_FOREVERALTS1 = "/alts"
-SLASH_FOREVERALTS2 = "/foreveralts"
-SlashCmdList.FOREVERALTS = function(msg)
+SLASH_ALLMYALTS1 = "/alts"
+SLASH_ALLMYALTS2 = "/allmyalts"
+SlashCmdList.ALLMYALTS = function(msg)
     msg = (msg or ""):match("^%s*(.-)%s*$")
     local cmd, rest = msg:match("^(%S*)%s*(.-)$")
     cmd = cmd:lower()

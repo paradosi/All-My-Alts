@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.0
+- **Forever Alts is now All My Alts.** Another addon called ForeverAlts was published first with the same folder name and the same saved-data name, so having both installed broke one of them. This addon now installs as `AllMyAlts` and saves to `AllMyAltsDB`. Nothing else changed.
+- **Keeping your characters:** after updating, leave the old `ForeverAlts` folder in your AddOns for one login. All My Alts copies its data once, says so in chat, and then you can delete the old folder. If your `ForeverAlts` folder is the other addon, All My Alts recognises its data and leaves it alone. Without the copy, each character fills in again the next time you log in on it.
+- `/alts` still opens the window. The second command is now `/allmyalts` (`/foreveralts` belongs to the other addon).
+- Shared talent plans (`FA1;…`) still work both ways.
+
 ## v1.0.1
 - The minimap button now works with addons that gather minimap buttons, such as Leatrix Plus ("Combine addon buttons"), HidingBar or ElvUI, which showed "This is a custom button" in place of its tooltip. It now uses the standard LibDBIcon library, and keeps its place on the minimap
 
