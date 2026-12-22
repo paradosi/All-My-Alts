@@ -3,7 +3,7 @@
 ## Notes: Every character at a glance: gold, levels, played time, rested XP, bags, bank, gear, mail, professions, reputation, raid lockouts and talents, with item counts on tooltips. /alts
 ## Author: paradosi-Dreamscythe
 ## Version: 1.1.0
-## X-Website: https://github.com/paradosi/ForeverAlts
+## X-Website: https://github.com/paradosi/All-My-Alts
 ## X-Curse-Project-ID: 1834653
 ## X-Wago-ID: EGPalWN1
 ## Category-enUS: Inventory

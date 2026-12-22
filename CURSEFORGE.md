@@ -1,4 +1,4 @@
-![All My Alts](https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/art/logo_400.png)
+![All My Alts](https://raw.githubusercontent.com/paradosi/All-My-Alts/main/media/art/logo_400.png)
 
 **Every character at a glance, made for WoW Forever.**
 
@@ -6,7 +6,7 @@ All My Alts records each character you log in on (gold, level, played time, rest
 
 **WoW Forever only** (interface 16001). No libraries.
 
-![Characters](https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/screenshots/characters.jpg)
+![Characters](https://raw.githubusercontent.com/paradosi/All-My-Alts/main/media/screenshots/characters.jpg)
 
 ## Features
 
@@ -23,13 +23,13 @@ All My Alts records each character you log in on (gold, level, played time, rest
 - **Minimap button** (left-click: window, right-click: settings, drag to move), which you can turn off.
 - **Settings** in the same navy-and-gold look: Esc > Options > AddOns > All My Alts, or `/alts options`. Window scale 80–150%.
 
-![Items](https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/screenshots/items.jpg)
+![Items](https://raw.githubusercontent.com/paradosi/All-My-Alts/main/media/screenshots/items.jpg)
 
-![Professions](https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/screenshots/professions.jpg)
+![Professions](https://raw.githubusercontent.com/paradosi/All-My-Alts/main/media/screenshots/professions.jpg)
 
-![Talents](https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/screenshots/talents.jpg)
+![Talents](https://raw.githubusercontent.com/paradosi/All-My-Alts/main/media/screenshots/talents.jpg)
 
-![Armory](https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/screenshots/armory.jpg)
+![Armory](https://raw.githubusercontent.com/paradosi/All-My-Alts/main/media/screenshots/armory.jpg)
 
 ## Getting started
 
@@ -56,6 +56,6 @@ To forget a character (deleted or transferred), right-click their row and choose
 
 ## Help and bug reports
 
-The settings panel shows the installed version, and its **Help and bug reports** button gives you the GitHub address to copy. Source, full documentation and issue tracker: [github.com/paradosi/ForeverAlts](https://github.com/paradosi/ForeverAlts)
+The settings panel shows the installed version, and its **Help and bug reports** button gives you the GitHub address to copy. Source, full documentation and issue tracker: [github.com/paradosi/All-My-Alts](https://github.com/paradosi/All-My-Alts)
 
 Licence: MIT. The bundled fonts (Oswald, JetBrains Mono) are under the SIL Open Font License.

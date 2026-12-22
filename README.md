@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/art/logo_400.png" alt="All My Alts logo" width="128" align="right">
+<img src="https://raw.githubusercontent.com/paradosi/All-My-Alts/main/media/art/logo_400.png" alt="All My Alts logo" width="128" align="right">
 
 # All My Alts
 
@@ -23,14 +23,14 @@ item counts on every tooltip. It does the job of Altoholic, with a cleaner look 
 
 | | |
 |---|---|
-| <img src="https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/screenshots/characters.jpg" width="400" alt="Characters tab: level, location, gold, played time, rested XP, item level, bags, talents, mail"> | <img src="https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/screenshots/items.jpg" width="400" alt="Items tab: one character's bags, bank, mail and gear"> |
+| <img src="https://raw.githubusercontent.com/paradosi/All-My-Alts/main/media/screenshots/characters.jpg" width="400" alt="Characters tab: level, location, gold, played time, rested XP, item level, bags, talents, mail"> | <img src="https://raw.githubusercontent.com/paradosi/All-My-Alts/main/media/screenshots/items.jpg" width="400" alt="Items tab: one character's bags, bank, mail and gear"> |
 | **Characters**: every alt in one sortable table | **Items**: bags, bank, mail and gear, searchable across characters |
-| <img src="https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/screenshots/professions.jpg" width="400" alt="Professions tab: every character's skills with progress bars"> | <img src="https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/screenshots/reputation.jpg" width="400" alt="Reputation tab: factions grouped with standing bars"> |
+| <img src="https://raw.githubusercontent.com/paradosi/All-My-Alts/main/media/screenshots/professions.jpg" width="400" alt="Professions tab: every character's skills with progress bars"> | <img src="https://raw.githubusercontent.com/paradosi/All-My-Alts/main/media/screenshots/reputation.jpg" width="400" alt="Reputation tab: factions grouped with standing bars"> |
 | **Professions**: skill bars and recipe counts; type to find who can make something | **Reputation**: every faction's standing |
-| <img src="https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/screenshots/talents.jpg" width="400" alt="Talents tab: the three talent trees"> | <img src="https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/screenshots/armory.jpg" width="400" alt="Armory tab: equipped gear around the character model, with stats"> |
+| <img src="https://raw.githubusercontent.com/paradosi/All-My-Alts/main/media/screenshots/talents.jpg" width="400" alt="Talents tab: the three talent trees"> | <img src="https://raw.githubusercontent.com/paradosi/All-My-Alts/main/media/screenshots/armory.jpg" width="400" alt="Armory tab: equipped gear around the character model, with stats"> |
 | **Talents**: the trees as spent, plus a planner and the Legacy trees | **Armory**: gear, model and stats |
 
-<img src="https://raw.githubusercontent.com/paradosi/ForeverAlts/main/media/screenshots/settings.jpg" width="400" alt="The settings panel">
+<img src="https://raw.githubusercontent.com/paradosi/All-My-Alts/main/media/screenshots/settings.jpg" width="400" alt="The settings panel">
 
 Character names are blurred in these pictures.
 
@@ -91,7 +91,7 @@ Character names are blurred in these pictures.
 
 From CurseForge or Wago once published. Until then, by hand:
 
-1. Download the latest zip from [GitHub Releases](https://github.com/paradosi/ForeverAlts/releases).
+1. Download the latest zip from [GitHub Releases](https://github.com/paradosi/All-My-Alts/releases).
 2. Extract it into `World of Warcraft\_forever_\Interface\AddOns\`, so the folder is `AddOns\AllMyAlts\`.
 3. **Restart the game.** WoW only picks up a newly installed addon on a full restart; `/reload` isn't enough.
 
